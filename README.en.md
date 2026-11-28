@@ -2,7 +2,7 @@
 
 <img src="branding/fl-fox.png" alt="FL音坊" width="128" />
 
-[中文](README.md) | **English** | [Download preview](https://github.com/YingLi-kid/FL/releases/tag/v1.1.0) | [Official user guide](https://www.fluentic.cn/config/soft/)
+[中文](README.md) | **English** | [Download APK](https://github.com/YingLi-kid/FL/releases/tag/v1.2.0) | [Official user guide](https://www.fluentic.cn/config/soft/)
 
 An Android voice cloning and text-to-speech client built with Kotlin, Jetpack Compose, and Material 3. Use a local model offline or connect to Alibaba Cloud Model Studio CosyVoice with your own API key.
 
@@ -10,11 +10,11 @@ An Android voice cloning and text-to-speech client built with Kotlin, Jetpack Co
 
 ## Download
 
-[**Download FL音坊 1.1.0 public preview APK**](https://github.com/YingLi-kid/FL/releases/download/v1.1.0/FLYinFang.apk) · [Release notes and previous versions](https://github.com/YingLi-kid/FL/releases) · [SHA-256 checksums](https://github.com/YingLi-kid/FL/releases/download/v1.1.0/SHA256SUMS.txt)
+[**Download FL音坊 1.2.0 APK**](https://github.com/YingLi-kid/FL/releases/download/v1.2.0/FLYinFang.apk) · [Release notes and previous versions](https://github.com/YingLi-kid/FL/releases) · [SHA-256 checksums](https://github.com/YingLi-kid/FL/releases/download/v1.2.0/SHA256SUMS.txt)
 
 The APK requires an ARM64 device with Android 7.0 or later. Offline cloning and synthesis require Android 12 or later. Download `FLYinFang.apk` from the release assets, then download or import model weights from the app.
 
-This is a public preview. An existing development Debug build may have a different signing certificate and cannot necessarily be updated in place. Save important audio and configuration before deciding to uninstall it; uninstalling deletes local app data.
+An existing development Debug build may have a different signing certificate and cannot necessarily be updated in place. Save important audio and configuration before deciding to uninstall it; uninstalling deletes local app data.
 
 ## About the name
 
@@ -58,7 +58,7 @@ See the [official FL音坊 user guide](https://www.fluentic.cn/config/soft/) for
 - Clone only your own voice or voices for which you have explicit permission.
 - Online mode sends reference audio or the synthesis text, voice ID, and parameters to Alibaba Cloud. Offline mode processes audio and text on the device.
 - API keys and voice profiles are saved in app-private DataStore. Generated audio is saved in on-device history and can be exported to a location you choose.
-- **Keys are not yet encrypted with Android Keystore, and backup rules do not yet specifically exclude credentials.** Use a restricted test key and assess this limitation before using shared devices or distributing a production release.
+- Provider credentials are protected by Android Keystore encryption and excluded from system backups.
 - This repository contains no usable keys, account configuration, signing files, test recordings, or generated audio. Do not commit these files to Git.
 
 ## Build
@@ -144,7 +144,7 @@ app/src/main/java/com/example/myapplication/
 - Coverage across device manufacturers, unreliable networks, background transitions, and process termination is incomplete. Restoring a form does not guarantee that a cloud task continues in every situation.
 - Pending voice status is polled while the app runs; no background scheduler is implemented. Removing a local voice entry does not delete the provider's cloud voice.
 - After the startup disclaimer, the app checks GitHub for updates. If a newer APK is available, choose Download APK or Later. When you are up to date or offline, startup stays quiet. You can retry in Settings → Check for updates.
-- The application ID is `com.example.myapplication`. The public preview APK uses a dedicated release signing key, which maintainers must back up as described above. Credential encryption and backup policy need further work.
+- The application ID is `com.example.myapplication`. The APK uses a dedicated release signing key, which maintainers must back up as described above.
 - Not every combination of language, preset voice, and model has been validated. Refer to current provider documentation for pricing and capabilities.
 
 Report problems through [Issues](https://github.com/YingLi-kid/FL/issues), including device model, Android version, reproduction steps, and redacted errors. Do not attach API keys or recordings without permission.

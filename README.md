@@ -2,7 +2,7 @@
 
 <img src="branding/fl-fox.png" alt="FL音坊" width="128" />
 
-**中文** | [English](README.en.md) | [下载测试版](https://github.com/YingLi-kid/FL/releases/tag/v1.1.0) | [官方使用文档](https://www.fluentic.cn/config/soft/)
+**中文** | [English](README.en.md) | [下载安装包](https://github.com/YingLi-kid/FL/releases/tag/v1.2.0) | [官方使用文档](https://www.fluentic.cn/config/soft/)
 
 基于 Kotlin、Jetpack Compose 和 Material 3 的 Android 声音复刻与文字转语音客户端。支持本地离线模型，也可使用自己的 API Key 调用阿里云百炼 CosyVoice。
 
@@ -10,7 +10,7 @@
 
 ## 下载
 
-[**下载 FL音坊 1.1.0 公开测试版 APK**](https://github.com/YingLi-kid/FL/releases/download/v1.1.0/FLYinFang.apk) · [发布说明及历史版本](https://github.com/YingLi-kid/FL/releases) · [SHA-256 校验文件](https://github.com/YingLi-kid/FL/releases/download/v1.1.0/SHA256SUMS.txt)
+[**下载 FL音坊 1.2.0 APK**](https://github.com/YingLi-kid/FL/releases/download/v1.2.0/FLYinFang.apk) · [发布说明及历史版本](https://github.com/YingLi-kid/FL/releases) · [SHA-256 校验文件](https://github.com/YingLi-kid/FL/releases/download/v1.2.0/SHA256SUMS.txt)
 
 安装包适用于 ARM64 设备，最低系统版本为 Android 7.0；离线克隆和合成需要 Android 12 及以上。请下载发布附件中的 `FLYinFang.apk`。模型权重在安装后单独下载或导入。
 
@@ -58,7 +58,7 @@
 - 仅克隆本人声音或已获得明确授权的声音。
 - 联网模式会将克隆样本或合成文字、音色 ID 和参数发送到阿里云。本地离线模式在手机上处理音频和文字。
 - 密钥和音色档案保存在应用私有目录的 DataStore 中。合成成功的音频保存在本机生成记录中，也可以导出到用户选择的位置。
-- **当前密钥存储尚未使用 Android Keystore 加密，系统备份规则也尚未专门排除密钥。** 请使用权限受限的测试密钥，并在共享设备或发布前评估此限制。
+- 服务商密钥由 Android Keystore 加密保护，凭据文件已排除出系统备份。
 - 仓库不包含可用密钥、账号配置、签名文件、测试录音或生成音频。不要把这些内容提交到 Git。
 
 ## 构建
@@ -144,7 +144,7 @@ app/src/main/java/com/example/myapplication/
 - 尚未充分覆盖不同品牌真机、弱网、后台切换和系统终止进程等场景。表单恢复不等于云端任务在所有情况下都能继续执行。
 - 待审核音色在 APP 运行时轮询，尚未实现后台任务调度；本地删除音色记录不会删除服务商云端音色。
 - 打开应用并通过免责声明后，会向 GitHub 检查更新。有新版时可选择下载 APK 或稍后处理。已是最新版或网络不可用时直接使用应用，也可进入「设置 → 检查更新」手动重试。
-- 当前应用 ID 为 `com.example.myapplication`。公开测试安装包使用独立发布签名，维护者应按上方说明备份签名材料。密钥加密和备份策略仍需完善。
+- 当前应用 ID 为 `com.example.myapplication`。正式安装包使用独立发布签名，维护者应按上方说明备份签名材料。密钥加密和备份策略仍需完善。
 - 语言选择、预设音色与模型的全部组合尚未逐项验证。费用说明与服务能力应以服务商最新文档为准。
 
 欢迎通过 [Issues](https://github.com/YingLi-kid/FL/issues)反馈问题。请附上设备型号、Android 版本、复现步骤与脱敏后的错误提示，不要附带 API Key 或未经授权的录音。
