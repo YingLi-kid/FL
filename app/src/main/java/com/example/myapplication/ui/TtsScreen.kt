@@ -72,6 +72,7 @@ import com.example.myapplication.service.SpeechBackend
 import com.example.myapplication.service.LocalSpeechBackend
 import com.example.myapplication.service.CosyVoiceBackend
 import com.example.myapplication.service.SpeechParameter
+import com.example.myapplication.service.SpeechFormat
 import com.example.myapplication.service.SpeechParameters
 import com.example.myapplication.service.AudioPlayer
 import com.example.myapplication.ui.theme.MyApplicationTheme
@@ -219,10 +220,10 @@ internal fun TtsScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        if (local && voiceOptions.isEmpty()) {
+        if (voiceOptions.isEmpty()) {
             GlassCard {
-                Text(appText(R.string.no_local_voices))
-                androidx.compose.material3.OutlinedButton(onClick = onCreateVoice) { Text(appText(R.string.clone_local_title)) }
+                Text(appText(if (local) R.string.no_local_voices else R.string.no_cloud_voices))
+                androidx.compose.material3.OutlinedButton(onClick = onCreateVoice) { Text(appText(if (local) R.string.clone_local_title else R.string.clone_tab)) }
             }
         }
 
@@ -429,7 +430,7 @@ internal fun TtsScreen(
                             downloadLauncher.launch(appText(R.string.tts_export_filename, System.currentTimeMillis(), extension))
                         }
                     ) {
-                        Icon(Icons.Rounded.Download, contentDescription = if (local) appText(R.string.export_wav) else appText(R.string.download), tint = TechCyan)
+                        Icon(Icons.Rounded.Download, contentDescription = if (backend.format == SpeechFormat.WAV) appText(R.string.export_wav) else appText(R.string.download), tint = TechCyan)
                     }
                 }
             }

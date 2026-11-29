@@ -61,7 +61,9 @@ import com.example.myapplication.service.SpeechBackend
 import com.example.myapplication.service.LocalSpeechBackend
 import com.example.myapplication.service.CloudSpeechBackend
 import com.example.myapplication.service.localSpeechBackends
+import com.example.myapplication.service.qwen17b
 import com.example.myapplication.service.cloudSpeechBackends
+import com.example.myapplication.data.visibleServiceProviders
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -74,6 +76,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 // 顶层页面：主页（两Tab）/ 设置 / 服务商管理
+private val visibleCloudBackends = visibleServiceProviders.map { provider ->
+    cloudSpeechBackends.first { it.id == provider.id }
+}
+
 private enum class Screen { HOME, SETTINGS, PROVIDERS, MODELS, HISTORY }
 
 // 底部两个 Tab：0 克隆音色（默认）、1 文字转语音
@@ -131,12 +137,18 @@ internal fun HomeScreen(
     val storedMode by providerRepository.speechMode.collectAsState(initial = null)
     val mode = if (localSpeechBackends.isNotEmpty()) storedMode ?: SpeechMode.CLOUD else SpeechMode.CLOUD
     val selections by providerRepository.backendSelections.collectAsState(initial = emptyMap())
-    val backends: List<SpeechBackend> = if (mode == SpeechMode.LOCAL) localSpeechBackends else cloudSpeechBackends
-    val backend = backends.firstOrNull { it.id == selections[mode] } ?: backends.first()
+    val importState by com.example.myapplication.service.ModelImportService.status.collectAsState()
+    val installedModels = remember(context, currentScreen, importState.active, mode) {
+        if (mode == SpeechMode.LOCAL) localSpeechBackends.filter { it.isInstalled(context) } else emptyList()
+    }
+    val backends: List<SpeechBackend> = if (mode == SpeechMode.LOCAL) installedModels else visibleCloudBackends
+    val backend = backends.firstOrNull { it.id == selections[mode] }
+        ?: backends.firstOrNull { it.id == qwen17b.files.id }
+        ?: backends.firstOrNull()
+        ?: localSpeechBackends.firstOrNull { it.id == qwen17b.files.id } ?: localSpeechBackends.first()
     val localBackend = backend as? LocalSpeechBackend
     val cloudBackend = backend as? CloudSpeechBackend
-    val importState by com.example.myapplication.service.ModelImportService.status.collectAsState()
-    val modelInstalled = remember(context, currentScreen, backend, importState.active) { localBackend?.isInstalled(context) ?: true }
+    val modelInstalled = localBackend == null || localBackend in installedModels
     val localSupported = localBackend?.isSupported() ?: true
     val activeVoices = voiceProfiles.filter(backend::acceptsVoice)
     val credentials = providerConfigs[backend.id]?.credentials.orEmpty()
@@ -386,7 +398,7 @@ private fun MainScaffold(
             }
             BackendSelector(
                 label = if (mode == SpeechMode.LOCAL) appText(R.string.local_models) else appText(R.string.cloud_providers),
-                backend = backend, choices = backends, onSelect = onSelectBackend,
+                backend = backend.takeIf { modelInstalled }, choices = backends, onSelect = onSelectBackend,
                 manageLabel = if (mode == SpeechMode.LOCAL) appText(R.string.manage_local_models) else appText(R.string.manage_cloud_providers),
                 onManage = if (mode == SpeechMode.LOCAL) onOpenModel else onManageCloud
             )
@@ -442,13 +454,13 @@ private fun MainScaffold(
 
 @Composable
 private fun BackendSelector(
-    label: String, backend: SpeechBackend, choices: List<SpeechBackend>,
+    label: String, backend: SpeechBackend?, choices: List<SpeechBackend>,
     onSelect: (String) -> Unit, manageLabel: String, onManage: () -> Unit
 ) {
     var expanded by remember(backend is LocalSpeechBackend) { mutableStateOf(false) }
     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
-            Text("$label · ${backend.name} ▾")
+            Text(if (backend == null) "$label ▾" else "$label · ${backend.name} ▾")
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             choices.forEach { choice ->

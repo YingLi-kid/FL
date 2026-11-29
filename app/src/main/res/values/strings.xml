@@ -1,5 +1,5 @@
 <resources>
-    <string name="about_body">FL音坊的名字源于个人网站域名 fluentic，寓意「流利的音色处理工坊」。\n\nFL音坊是一款 AI 音频处理工具，提供两大核心功能：\n\n1. 克隆音色：用一段本人语音样本，复刻出专属音色，支持多国语言；\n2. 文字转语音：把文字合成为自然语音，可使用预设音色或你克隆出的音色。\n\n联网模式已接入阿里云百炼 CosyVoice。保存 API Key 后，在主页选择该服务商即可使用。</string>
+    <string name="about_body">FL音坊的名字源于个人网站域名 fluentic，寓意「流利的音色处理工坊」。\n\nFL音坊是一款 AI 音频处理工具，提供两大核心功能：\n\n1. 克隆音色：用一段本人语音样本，复刻出专属音色，支持多国语言；\n2. 文字转语音：把文字合成为自然语音，可使用预设音色或你克隆出的音色。\n\n联网模式支持多个服务商。在服务商管理中保存对应的 API Key，再从首页选择服务商。</string>
     <string name="about_menu">关于软件</string>
     <string name="about_title">关于FL音坊</string>
     <string name="api_key_required">请先配置 API Key。</string>
@@ -328,4 +328,24 @@
     <string name="auto_language">自动识别</string>
     <string name="poll_failed">音色状态查询失败，将自动重试。请检查网络和密钥。%1$s</string>
     <string name="credential_save_failed">密钥保存失败，请重试</string>
+    <string name="model_speed_fast">快</string>
+    <string name="model_speed_slow">较慢</string>
+    <string name="model_recommended">推荐</string>
+    <string name="provider_minimax">MiniMax · 海螺语音</string>
+    <string name="provider_fish">Fish Audio</string>
+    <string name="provider_elevenlabs">ElevenLabs</string>
+    <string name="provider_baidu">百度智能云 · 千帆</string>
+    <string name="provider_tokenhub">腾讯云 · TokenHub MiniMax</string>
+    <string name="provider_region_global">国际</string>
+    <string name="provider_single_key_hint">填写该服务商的 API Key</string>
+    <string name="provider_single_key_description">请先在官方平台开通语音合成和音色复刻权限。费用以服务商为准。</string>
+    <string name="cloud_sample_limits">请使用 %1$d–30 秒、不超过 %2$d MB 的参考音频。</string>
+    <string name="cloud_voice_created">音色已创建，可用于文字转语音</string>
+    <string name="cloud_sample_rejected">服务商拒绝了该参考音频</string>
+    <string name="cloud_response_large">服务商返回的数据过大</string>
+    <string name="cloud_audio_error">语音合成失败（服务商状态 %1$d）</string>
+    <string name="cloud_wav_invalid">服务商返回的 WAV 格式有误</string>
+    <string name="no_cloud_voices">请先为当前服务商克隆一个音色。</string>
+    <string name="cloud_verify_voice">ElevenLabs 要求验证该音色。请在官方控制台查看并完成验证。</string>
+    <string name="minimax_default_voice">青涩青年</string>
 </resources>

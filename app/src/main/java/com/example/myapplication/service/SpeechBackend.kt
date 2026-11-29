@@ -208,7 +208,10 @@ val localSpeechBackends: List<LocalSpeechBackend> = buildList {
         add(cosyVoice3Local)
     }
 }
-val cloudSpeechBackends: List<CloudSpeechBackend> = listOf(CosyVoiceBackend)
+val cloudSpeechBackends: List<CloudSpeechBackend> = listOf(
+    CosyVoiceBackend, MiniMaxBackend(tokenHub = false), FishAudioBackend, ElevenLabsBackend,
+    BaiduSpeechBackend, MiniMaxBackend(tokenHub = true)
+)
 
 private val backendNameResources = mapOf(
     "aliyun" to R.string.provider_aliyun_backend,
@@ -220,6 +223,7 @@ private val backendNameResources = mapOf(
 )
 
 internal fun speechBackendLabel(idOrLegacyName: String): String {
+    cloudSpeechBackends.firstOrNull { it.id == idOrLegacyName && it.id != "aliyun" }?.let { return it.name }
     val resource = backendNameResources[idOrLegacyName]
         ?: backendNameResources.values.firstOrNull { originalChineseText(it) == idOrLegacyName }
     return resource?.let { appText(it) } ?: idOrLegacyName

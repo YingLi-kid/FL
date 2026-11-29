@@ -2,7 +2,7 @@
 
 <img src="branding/fl-fox.png" alt="FL音坊" width="128" />
 
-**中文** | [English](README.en.md) | [下载安装包](https://github.com/YingLi-kid/FL/releases/tag/v1.2.0) | [官方使用文档](https://www.fluentic.cn/config/soft/)
+**中文** | [English](README.en.md) | [下载安装包](https://github.com/YingLi-kid/FL/releases/tag/v1.2.1) | [官方使用文档](https://www.fluentic.cn/config/soft/)
 
 基于 Kotlin、Jetpack Compose 和 Material 3 的 Android 声音复刻与文字转语音客户端。支持本地离线模型，也可使用自己的 API Key 调用阿里云百炼 CosyVoice。
 
@@ -10,7 +10,7 @@
 
 ## 下载
 
-[**下载 FL音坊 1.2.0 APK**](https://github.com/YingLi-kid/FL/releases/download/v1.2.0/FLYinFang.apk) · [发布说明及历史版本](https://github.com/YingLi-kid/FL/releases) · [SHA-256 校验文件](https://github.com/YingLi-kid/FL/releases/download/v1.2.0/SHA256SUMS.txt)
+[**下载 FL音坊 1.2.1 APK**](https://github.com/YingLi-kid/FL/releases/download/v1.2.1/FLYinFang.apk) · [发布说明及历史版本](https://github.com/YingLi-kid/FL/releases) · [SHA-256 校验文件](https://github.com/YingLi-kid/FL/releases/download/v1.2.1/SHA256SUMS.txt)
 
 安装包适用于 ARM64 设备，最低系统版本为 Android 7.0；离线克隆和合成需要 Android 12 及以上。请下载发布附件中的 `FLYinFang.apk`。模型权重在安装后单独下载或导入。
 

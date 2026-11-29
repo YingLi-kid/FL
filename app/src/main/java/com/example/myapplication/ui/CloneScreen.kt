@@ -73,7 +73,7 @@ import androidx.core.content.ContextCompat
 import com.example.myapplication.data.VoiceProfile
 import com.example.myapplication.data.VoiceSource
 import com.example.myapplication.data.languageLabel
-import com.example.myapplication.data.VoiceEngine
+import com.example.myapplication.service.KeyCloudBackend
 import com.example.myapplication.service.SpeechBackend
 import com.example.myapplication.service.LocalSpeechBackend
 import com.example.myapplication.service.CosyVoiceBackend
@@ -201,7 +201,11 @@ fun CloneScreen(
                 clearSample()
                 name = ""
                 agreed = false
-                onShowMessage(if (local) appText(R.string.clone_local_saved) else appText(R.string.clone_submitted))
+                onShowMessage(when {
+                    local -> appText(R.string.clone_local_saved)
+                    backend is KeyCloudBackend -> appText(R.string.cloud_voice_created)
+                    else -> appText(R.string.clone_submitted)
+                })
             }
         } catch (e: CancellationException) {
             throw e
@@ -303,6 +307,9 @@ fun CloneScreen(
         // 样本采集
         GlassCard {
             SectionTitle(appText(R.string.voice_sample), icon = Icons.Rounded.Mic)
+            if (backend is KeyCloudBackend) {
+                Text(appText(R.string.cloud_sample_limits, backend.minimumSeconds, backend.maximumMb))
+            }
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 GlassOutlineButton(
@@ -428,6 +435,7 @@ fun CloneScreen(
                 voices.forEach { voice ->
                     VoiceRow(
                         voice = voice,
+                        local = local,
                         hasLocalSample = local && backend.isVoiceUsable(context, voice),
                         onClick = { onUseVoice(voice.id) },
                         onRename = if (onRenameVoice != null) ({
@@ -500,6 +508,7 @@ private fun SampleStatusRow(label: String, detail: String, accent: Color) {
 @Composable
 private fun VoiceRow(
     voice: VoiceProfile,
+    local: Boolean,
     hasLocalSample: Boolean,
     onClick: () -> Unit,
     onRename: (() -> Unit)?,
@@ -528,10 +537,10 @@ private fun VoiceRow(
             Text(
                 listOf(
                     languageLabel(voice.language),
-                    if (voice.source == VoiceSource.RECORDED) appText(R.string.voice_source_recording) else if (voice.engine != VoiceEngine.ALIYUN) appText(R.string.voice_source_import) else appText(R.string.voice_source_upload),
+                    if (voice.source == VoiceSource.RECORDED) appText(R.string.voice_source_recording) else if (local) appText(R.string.voice_source_import) else appText(R.string.voice_source_upload),
                     "${voice.sampleSeconds}s",
                     when {
-                        voice.engine != VoiceEngine.ALIYUN -> if (hasLocalSample) appText(R.string.local_voice) else appText(R.string.local_voice_missing)
+                        local -> if (hasLocalSample) appText(R.string.local_voice) else appText(R.string.local_voice_missing)
                         voice.speakerId.isNullOrBlank() -> appText(R.string.cloud_voice_id_invalid)
                         voice.status == "DEPLOYING" -> appText(R.string.cloud_voice_pending)
                         voice.status == "UNDEPLOYED" -> appText(R.string.cloud_voice_rejected)

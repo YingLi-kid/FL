@@ -2,7 +2,7 @@
 
 <img src="branding/fl-fox.png" alt="FL音坊" width="128" />
 
-[中文](README.md) | **English** | [Download APK](https://github.com/YingLi-kid/FL/releases/tag/v1.2.0) | [Official user guide](https://www.fluentic.cn/config/soft/)
+[中文](README.md) | **English** | [Download APK](https://github.com/YingLi-kid/FL/releases/tag/v1.2.1) | [Official user guide](https://www.fluentic.cn/config/soft/)
 
 An Android voice cloning and text-to-speech client built with Kotlin, Jetpack Compose, and Material 3. Use a local model offline or connect to Alibaba Cloud Model Studio CosyVoice with your own API key.
 
@@ -10,7 +10,7 @@ An Android voice cloning and text-to-speech client built with Kotlin, Jetpack Co
 
 ## Download
 
-[**Download FL音坊 1.2.0 APK**](https://github.com/YingLi-kid/FL/releases/download/v1.2.0/FLYinFang.apk) · [Release notes and previous versions](https://github.com/YingLi-kid/FL/releases) · [SHA-256 checksums](https://github.com/YingLi-kid/FL/releases/download/v1.2.0/SHA256SUMS.txt)
+[**Download FL音坊 1.2.1 APK**](https://github.com/YingLi-kid/FL/releases/download/v1.2.1/FLYinFang.apk) · [Release notes and previous versions](https://github.com/YingLi-kid/FL/releases) · [SHA-256 checksums](https://github.com/YingLi-kid/FL/releases/download/v1.2.1/SHA256SUMS.txt)
 
 The APK requires an ARM64 device with Android 7.0 or later. Offline cloning and synthesis require Android 12 or later. Download `FLYinFang.apk` from the release assets, then download or import model weights from the app.
 

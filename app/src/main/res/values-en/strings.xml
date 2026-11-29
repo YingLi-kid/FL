@@ -1,5 +1,5 @@
 <resources>
-    <string name="about_body">The name FL Voice Workshop comes from fluentic, the developer’s website, and refers to fluent work with voices and timbre.\n\nFL Voice Workshop is an AI audio tool with two main features:\n\n1. Voice cloning: create a reusable voice from your own sample, with multilingual support.\n2. Text to speech: turn text into natural speech using a preset or cloned voice.\n\nOnline mode uses Alibaba Cloud Model Studio CosyVoice. Save your API key and select the provider on the home screen.</string>
+    <string name="about_body">The name FL Voice Workshop comes from fluentic, the developer’s website, and refers to fluent work with voices and timbre.\n\nFL Voice Workshop is an AI audio tool with two main features:\n\n1. Voice cloning: create a reusable voice from your own sample, with multilingual support.\n2. Text to speech: turn text into natural speech using a preset or cloned voice.\n\nOnline mode supports multiple providers. Save the API key in provider settings, then select the provider on the home screen.</string>
     <string name="about_menu">About</string>
     <string name="about_title">About FL Voice Workshop</string>
     <string name="api_key_required">Configure an API key first.</string>
@@ -328,4 +328,24 @@
     <string name="auto_language">Automatic detection</string>
     <string name="poll_failed">Voice status check failed and will retry. Check your network and API key. %1$s</string>
     <string name="credential_save_failed">Could not save the API key. Please retry.</string>
+    <string name="model_speed_fast">Fast</string>
+    <string name="model_speed_slow">Slower</string>
+    <string name="model_recommended">Recommended</string>
+    <string name="provider_minimax">MiniMax Speech</string>
+    <string name="provider_fish">Fish Audio</string>
+    <string name="provider_elevenlabs">ElevenLabs</string>
+    <string name="provider_baidu">Baidu AI Cloud · Qianfan</string>
+    <string name="provider_tokenhub">Tencent Cloud · TokenHub MiniMax</string>
+    <string name="provider_region_global">International</string>
+    <string name="provider_single_key_hint">Enter this provider’s API key</string>
+    <string name="provider_single_key_description">Enable voice cloning and speech synthesis in the provider console. Provider charges may apply.</string>
+    <string name="cloud_sample_limits">Use a %1$d–30 second reference recording of up to %2$d MB.</string>
+    <string name="cloud_voice_created">Voice created and ready for text to speech</string>
+    <string name="cloud_sample_rejected">The provider rejected this reference recording</string>
+    <string name="cloud_response_large">The provider response is too large</string>
+    <string name="cloud_audio_error">Speech synthesis failed (provider status %1$d)</string>
+    <string name="cloud_wav_invalid">The provider returned an incompatible WAV file</string>
+    <string name="no_cloud_voices">Clone a voice with this provider first.</string>
+    <string name="cloud_verify_voice">ElevenLabs requires verification for this voice. Complete verification in the provider console.</string>
+    <string name="minimax_default_voice">Youthful male</string>
 </resources>

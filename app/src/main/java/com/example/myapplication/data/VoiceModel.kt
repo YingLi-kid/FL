@@ -45,10 +45,11 @@ fun cosyVoiceLanguageHint(code: String): String? = when (code) {
 // 克隆音色的样本来源
 enum class VoiceSource { RECORDED, UPLOADED }
 
-enum class VoiceEngine { ALIYUN, QWEN, OMNIVOICE, INDEX_TTS, COSYVOICE_LOCAL }
+enum class VoiceEngine { ALIYUN, QWEN, OMNIVOICE, INDEX_TTS, COSYVOICE_LOCAL, CLOUD }
 
 fun defaultBackendId(engine: VoiceEngine): String = when (engine) {
     VoiceEngine.ALIYUN -> "aliyun"
+    VoiceEngine.CLOUD -> "cloud"
     VoiceEngine.QWEN -> "qwen3-tts-0.6b-q4km"
     VoiceEngine.OMNIVOICE -> "omnivoice-q8"
     VoiceEngine.INDEX_TTS -> "index-tts-2.5-q8"

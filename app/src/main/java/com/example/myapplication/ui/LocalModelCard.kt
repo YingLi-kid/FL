@@ -27,6 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import com.example.myapplication.data.VoiceEngine
+import com.example.myapplication.service.qwen17b
 import com.example.myapplication.service.LocalSpeechBackend
 import com.example.myapplication.service.ModelImportStage
 import kotlinx.coroutines.CancellationException
@@ -131,7 +133,13 @@ internal fun LocalModelCard(
                     selected = model.id == backend.id,
                     enabled = !busy && !transfer.active,
                     onClick = { onSelectModel(model.id) },
-                    label = { Text(model.name) },
+                    label = {
+                        val speed = if (model.engine == VoiceEngine.QWEN) R.string.model_speed_fast else R.string.model_speed_slow
+                        val details = if (model.id == qwen17b.files.id) {
+                            "${appText(speed)} · ${appText(R.string.model_recommended)}"
+                        } else appText(speed)
+                        Text("${model.name} · $details")
+                    },
                     modifier = Modifier.fillMaxWidth()
                 )
             }

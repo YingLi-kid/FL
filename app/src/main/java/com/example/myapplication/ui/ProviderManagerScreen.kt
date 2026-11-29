@@ -54,7 +54,7 @@ import androidx.compose.ui.unit.dp
 import com.example.myapplication.data.ProviderCapability
 import com.example.myapplication.data.ProviderRuntimeConfig
 import com.example.myapplication.data.ServiceProvider
-import com.example.myapplication.data.serviceProviders
+import com.example.myapplication.data.visibleServiceProviders
 import com.example.myapplication.ui.theme.MyApplicationTheme
 import com.example.myapplication.ui.theme.TechCyan
 import com.example.myapplication.ui.theme.TechPink
@@ -76,7 +76,7 @@ fun ProviderManagerScreen(
     initialProviderId: String? = null
 ) {
     var selectedProviderId by rememberSaveable(initialProviderId) { mutableStateOf(initialProviderId) }
-    val selectedProvider = serviceProviders.firstOrNull { it.id == selectedProviderId }
+    val selectedProvider = visibleServiceProviders.firstOrNull { it.id == selectedProviderId }
 
     fun back() {
         if (selectedProvider == null || initialProviderId != null) onBack()
@@ -164,7 +164,7 @@ private fun ProviderList(
             }
         }
 
-        serviceProviders.forEach { provider ->
+        visibleServiceProviders.forEach { provider ->
             val config = configs[provider.id]
             val configured = config?.isCredentialComplete(provider) == true
             val statusText = if (configured) appText(R.string.configured) else appText(R.string.not_configured)

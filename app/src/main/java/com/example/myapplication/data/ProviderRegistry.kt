@@ -2,12 +2,6 @@ package com.example.myapplication.data
 
 import com.example.myapplication.R
 
-/*
- * 内置语音服务商清单。
- * 当前仅保留已接入真实 API 的服务商（阿里云百炼 CosyVoice）。
- * 后续新增服务商时，在此追加一条 ServiceProvider 元数据，并在接入层实现对应调用，
- * UI 会自动渲染，无需改动页面代码。
- */
 val serviceProviders: List<ServiceProvider> = listOf(
     ServiceProvider(
         id = "aliyun",
@@ -19,5 +13,20 @@ val serviceProviders: List<ServiceProvider> = listOf(
         ),
         descriptionRes = R.string.provider_description,
         docsUrl = "https://bailian.console.aliyun.com"
-    )
+    ),
+    singleKeyProvider("minimax", R.string.provider_minimax, R.string.provider_region_china, "https://platform.minimax.cn/docs/api-reference/voice-cloning-clone"),
+    singleKeyProvider("fish", R.string.provider_fish, R.string.provider_region_global, "https://fish.audio/developers/"),
+    singleKeyProvider("elevenlabs", R.string.provider_elevenlabs, R.string.provider_region_global, "https://elevenlabs.io/docs/eleven-api/guides/how-to/voices/instant-voice-cloning"),
+    singleKeyProvider("baidu", R.string.provider_baidu, R.string.provider_region_china, "https://cloud.baidu.com/doc/qianfan-api/s/tmwbl4cu0"),
+    singleKeyProvider("tokenhub", R.string.provider_tokenhub, R.string.provider_region_china, "https://cloud.tencent.com/document/product/1823/135798")
 )
+
+private fun singleKeyProvider(id: String, name: Int, region: Int, docs: String) = ServiceProvider(
+    id, name, region, setOf(ProviderCapability.VOICE_CLONE, ProviderCapability.TTS),
+    listOf(CredentialField("apiKey", "API Key", R.string.provider_single_key_hint)),
+    R.string.provider_single_key_description, docs
+)
+
+// Keep hidden providers registered for stored credentials and generation history.
+private val hiddenProviderIds = setOf("minimax", "fish", "elevenlabs", "baidu", "tokenhub")
+internal val visibleServiceProviders = serviceProviders.filterNot { it.id in hiddenProviderIds }
