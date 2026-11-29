@@ -12,7 +12,13 @@ An Android voice cloning and text-to-speech client built with Kotlin, Jetpack Co
 
 [**Download FL音坊 1.2.1 APK**](https://github.com/YingLi-kid/FL/releases/download/v1.2.1/FLYinFang.apk) · [Release notes and previous versions](https://github.com/YingLi-kid/FL/releases) · [SHA-256 checksums](https://github.com/YingLi-kid/FL/releases/download/v1.2.1/SHA256SUMS.txt)
 
-The APK requires an ARM64 device with Android 7.0 or later. Offline cloning and synthesis require Android 12 or later. Download `FLYinFang.apk` from the release assets, then download or import model weights from the app.
+> [!CAUTION]
+> **Android device requirements**
+>
+> - Installing the APK requires an **ARM64 (arm64-v8a)** device running **Android 7.0 or later**.
+> - Offline voice cloning and text-to-speech require **Android 12 or later**.
+
+Download `FLYinFang.apk` from the release assets, then download or import model weights from the app.
 
 An existing development Debug build may have a different signing certificate and cannot necessarily be updated in place. Save important audio and configuration before deciding to uninstall it; uninstalling deletes local app data.
 

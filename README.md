@@ -12,7 +12,13 @@
 
 [**下载 FL音坊 1.2.1 APK**](https://github.com/YingLi-kid/FL/releases/download/v1.2.1/FLYinFang.apk) · [发布说明及历史版本](https://github.com/YingLi-kid/FL/releases) · [SHA-256 校验文件](https://github.com/YingLi-kid/FL/releases/download/v1.2.1/SHA256SUMS.txt)
 
-安装包适用于 ARM64 设备，最低系统版本为 Android 7.0；离线克隆和合成需要 Android 12 及以上。请下载发布附件中的 `FLYinFang.apk`。模型权重在安装后单独下载或导入。
+> [!CAUTION]
+> **安卓配置要求**
+>
+> - 安装 APK 需要 **ARM64（arm64-v8a）** 设备和 **Android 7.0 或更高版本**。
+> - 使用离线音色克隆和文字转语音需要 **Android 12 或更高版本**。
+
+请下载发布附件中的 `FLYinFang.apk`。模型权重在安装后单独下载或导入。
 
 如果手机此前安装了开发用 Debug 包，可能因签名不同而无法直接覆盖。请在卸载前保存所需音频和必要配置。卸载会删除应用本地数据。
 
