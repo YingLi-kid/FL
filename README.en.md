@@ -16,6 +16,18 @@ The APK requires an ARM64 device with Android 7.0 or later. Offline cloning and 
 
 An existing development Debug build may have a different signing certificate and cannot necessarily be updated in place. Save important audio and configuration before deciding to uninstall it; uninstalling deletes local app data.
 
+### Offline model downloads
+
+| Local model | Approx. in-app download size | Generation speed | Official download |
+| --- | --- | --- | --- |
+| Alibaba Cloud Qwen3-TTS 1.7B | 1.47 GB | **Fastest · Recommended** | [Official model page](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/tree/main) |
+| Alibaba Cloud Qwen3-TTS 0.6B | 884 MB | Fast | [Official model page](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base/tree/main) |
+| OmniVoice 0.6B | 1.39 GB | Slow | [Official model page](https://huggingface.co/k2-fsa/OmniVoice/tree/main) |
+| Bilibili IndexTTS 2.5 | 3.50 GB | Slow | [Official model page](https://huggingface.co/IndexTeam/IndexTTS-2.5/tree/main) |
+| Alibaba Cloud Fun-CosyVoice 3.0 | 2.26 GB | Slow | [Official model page](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/tree/main) |
+
+The official links provide the original model files. FL Voice Workshop uses compatible GGUF weights. To get files you can import, select the model in Settings → Local models and use the in-app download or file links.
+
 ## About the name
 
 “FL音坊” takes its name from `fluentic`, the domain name of the author's personal website. It conveys the idea of a workshop for fluent voice and timbre processing.

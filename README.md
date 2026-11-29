@@ -16,6 +16,18 @@
 
 如果手机此前安装了开发用 Debug 包，可能因签名不同而无法直接覆盖。请在卸载前保存所需音频和必要配置。卸载会删除应用本地数据。
 
+### 离线模型下载
+
+| 本地模型 | 应用内下载体积约 | 生成速度 | 官方下载 |
+| --- | --- | --- | --- |
+| 阿里云千问 Qwen3-TTS 1.7B | 1.47 GB | **最快 · 优先推荐** | [前往官方下载页](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/tree/main) |
+| 阿里云千问 Qwen3-TTS 0.6B | 884 MB | 快 | [前往官方下载页](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base/tree/main) |
+| OmniVoice 0.6B | 1.39 GB | 慢 | [前往官方下载页](https://huggingface.co/k2-fsa/OmniVoice/tree/main) |
+| 哔哩哔哩 IndexTTS 2.5 | 3.50 GB | 慢 | [前往官方下载页](https://huggingface.co/IndexTeam/IndexTTS-2.5/tree/main) |
+| 阿里云 Fun-CosyVoice 3.0 | 2.26 GB | 慢 | [前往官方下载页](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/tree/main) |
+
+官方链接提供原始模型文件。FL音坊使用适配过的 GGUF 权重。要获取可导入的文件，请在「设置 → 本地模型」里选择对应型号，使用应用内下载或查看文件下载链接。
+
 ## 名称由来
 
 「FL音坊」的名字源于作者个人网站域名中的 `fluentic`，寓意「流利的音色处理工坊」。
