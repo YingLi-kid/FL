@@ -311,18 +311,22 @@ fun CloneScreen(
                 Text(appText(R.string.cloud_sample_limits, backend.minimumSeconds, backend.maximumMb))
             }
             Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 GlassOutlineButton(
                     text = appText(R.string.record_sample),
                     onClick = { showRecorder = true },
+                    modifier = Modifier.fillMaxWidth(),
                     enabled = !isCloning && !isLoadingSample,
-                    leadingIcon = Icons.Rounded.Mic
+                    leadingIcon = Icons.Rounded.Mic,
+                    centerContent = true
                 )
                 GlassOutlineButton(
                     text = if (local) appText(R.string.import_audio) else appText(R.string.upload_audio),
                     onClick = { filePicker.launch("audio/*") },
+                    modifier = Modifier.fillMaxWidth(),
                     enabled = !isCloning && !isLoadingSample,
-                    leadingIcon = Icons.Rounded.UploadFile
+                    leadingIcon = Icons.Rounded.UploadFile,
+                    centerContent = true
                 )
             }
             Spacer(Modifier.height(12.dp))

@@ -41,6 +41,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.myapplication.data.LanguageOption
 import com.example.myapplication.data.supportedLanguages
@@ -118,7 +119,8 @@ fun GlassOutlineButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    leadingIcon: ImageVector? = null
+    leadingIcon: ImageVector? = null,
+    centerContent: Boolean = false
 ) {
     val shape = RoundedCornerShape(16.dp)
     val content = if (enabled) TechCyan else MaterialTheme.colorScheme.onSurfaceVariant
@@ -129,13 +131,19 @@ fun GlassOutlineButton(
             .border(1.dp, content.copy(alpha = if (enabled) 0.55f else 0.25f), shape)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 13.dp),
+        horizontalArrangement = if (centerContent) Arrangement.Center else Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (leadingIcon != null) {
             Icon(leadingIcon, contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
             Spacer(Modifier.size(6.dp))
         }
-        Text(text = text, color = content, style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = text,
+            color = content,
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = if (centerContent) TextAlign.Center else TextAlign.Start
+        )
     }
 }
 

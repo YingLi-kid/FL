@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -171,31 +172,28 @@ private fun ProviderList(
             val statusColor = if (configured) TechCyan else MaterialTheme.colorScheme.onSurfaceVariant
 
             GlassCard(onClick = { onOpenProvider(provider.id) }) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(provider.name, style = MaterialTheme.typography.titleMedium)
-                            Spacer(Modifier.width(8.dp))
-                            RegionTag(provider.region)
-                        }
-                        Spacer(Modifier.height(6.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            provider.capabilities.forEach { cap ->
-                                CapabilityTag(cap.label())
-                            }
-                        }
-                    }
-                    Spacer(Modifier.width(8.dp))
-                    Column(horizontalAlignment = Alignment.End) {
-                        Text(statusText, style = MaterialTheme.typography.labelMedium, color = statusColor)
-                        Spacer(Modifier.height(4.dp))
-                        Icon(
-                            Icons.Rounded.ChevronRight,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(provider.name, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                    Icon(
+                        Icons.Rounded.ChevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
+                Spacer(Modifier.height(8.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically
+                ) {
+                    RegionTag(provider.region)
+                    Text(statusText, style = MaterialTheme.typography.labelMedium, color = statusColor)
+                }
+                Spacer(Modifier.height(8.dp))
+                ProviderCapabilities(provider)
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -221,9 +219,7 @@ private fun ProviderDetail(
         GlassCard {
             Text(provider.description, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                provider.capabilities.forEach { CapabilityTag(it.label()) }
-            }
+            ProviderCapabilities(provider)
         }
 
         // 密钥字段
@@ -270,6 +266,16 @@ private fun ProviderDetail(
             }
         }
         Spacer(Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun ProviderCapabilities(provider: ServiceProvider) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        provider.capabilities.forEach { CapabilityTag(it.label()) }
     }
 }
 
