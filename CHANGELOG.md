@@ -1,6 +1,6 @@
 # Changelog · 更新日志
 
-## Unreleased · 未发布
+## 1.2.2 · 2026-12-05
 
 - Voice cloning: the record and import or upload buttons now appear on separate full-width rows, with centered icons and labels in both offline and online modes.
 - Provider settings: provider cards use a more compact layout. Capability badges move to the next row when space is limited.
